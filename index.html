@@ -3,237 +3,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkinVault • CS2 Skin Opening</title>
+  <title>SkinVault • CS2 Case Opening</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .cs-green { color: #4ade80; }
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
     
+    body { font-family: 'Press Start 2P', system-ui, sans-serif; }
+    .cs-green { color: #22c55e; }
+    .cs-red { color: #ef4444; }
+
     .case-card {
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
     }
     .case-card:hover {
-      transform: translateY(-12px) scale(1.03);
-      box-shadow: 0 25px 50px -12px rgb(74 222 128 / 0.4);
+      transform: scale(1.06) rotate(2deg);
+      box-shadow: 0 0 60px -10px rgb(34 197 94);
     }
 
-    /* Case Opening Animation */
     .reel {
-      display: flex;
+      height: 420px;
+      background: repeating-linear-gradient(#111, #111 80px, #1a1a1a 80px, #1a1a1a 160px);
+      border: 8px solid #22c55e;
+      box-shadow: 0 0 80px rgba(34, 197, 94, 0.6);
       overflow: hidden;
-      width: 100%;
-      height: 280px;
-      background: linear-gradient(black, #111, black);
-      border: 4px solid #22c55e;
-      border-radius: 16px;
       position: relative;
     }
+    .reel::before, .reel::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 50%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .reel::before { 
+      top: 0; 
+      background: linear-gradient(black, transparent); 
+    }
+    .reel::after { 
+      bottom: 0; 
+      background: linear-gradient(transparent, black); 
+    }
+
     .reel-inner {
       display: flex;
-      animation: spin 4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+      animation: spin 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
     }
     @keyframes spin {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-2800px); }
+      100% { transform: translateX(-4200px); }
     }
     .skin-item {
-      min-width: 200px;
-      padding: 20px;
+      min-width: 220px;
+      height: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-right: 2px solid #333;
+      padding: 20px;
+      border-right: 3px solid #333;
       background: #0a0a0a;
+      position: relative;
     }
-    .skin-item img {
-      width: 140px;
-      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.8));
+    .skin-item.rare { border-right-color: #eab308; }
+    .skin-item.covert { border-right-color: #a855f7; }
+
+    .full-modal {
+      animation: modalPop 0.4s ease;
     }
-    .highlight {
-      animation: highlight 1.5s infinite alternate;
-    }
-    @keyframes highlight {
-      from { box-shadow: 0 0 30px #4ade80; }
-      to { box-shadow: 0 0 60px #22c55e; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="bg-[#0a0a0a] text-white overflow-x-hidden">
 
-  <!-- Navbar -->
-  <nav class="bg-black border-b-2 border-[#4ade80] sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 bg-[#4ade80] text-black rounded-2xl flex items-center justify-center font-black text-3xl">SV</div>
-        <h1 class="text-4xl font-black tracking-tighter">SKIN<span class="cs-green">VAULT</span></h1>
-      </div>
-      
-      <div class="flex gap-8 text-lg font-medium">
-        <a href="#" class="hover:text-[#4ade80] transition">CASES</a>
-        <a href="#" class="hover:text-[#4ade80] transition">UPGRADES</a>
-        <a href="#" class="hover:text-[#4ade80] transition">BATTLES</a>
-        <a href="#" class="hover:text-[#4ade80] transition">MARKET</a>
-      </div>
-
+  <!-- NAVBAR -->
+  <nav class="bg-black border-b-4 border-[#22c55e] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
       <div class="flex items-center gap-4">
-        <div class="bg-zinc-900 px-6 py-3 rounded-2xl flex items-center gap-3 border border-[#4ade80]/30">
-          <i class="fa-solid fa-coins text-[#4ade80]"></i>
-          <span class="font-bold text-2xl" id="balance">1847.35</span>
+        <div class="w-12 h-12 bg-[#22c55e] text-black rounded-2xl flex items-center justify-center text-4xl font-black shadow-lg">SV</div>
+        <div>
+          <h1 class="text-4xl font-black tracking-tighter">SKIN<span class="cs-green">VAULT</span></h1>
+          <p class="text-[10px] text-zinc-500 -mt-1">CS2 SKIN SIMULATOR</p>
         </div>
-        <button onclick="fakeSteamLogin()" class="bg-[#4ade80] hover:bg-[#22c55e] text-black font-bold px-8 py-3 rounded-2xl flex items-center gap-2">
-          <i class="fa-brands fa-steam"></i> STEAM
+      </div>
+
+      <div class="flex gap-10 text-sm font-medium">
+        <a href="#" onclick="showSection('cases')" class="hover:text-[#22c55e] transition">CASES</a>
+        <a href="#" onclick="showSection('drops')" class="hover:text-[#22c55e] transition">POSSIBLE DROPS</a>
+        <a href="#" onclick="showSection('inventory')" class="hover:text-[#22c55e] transition">INVENTORY</a>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <div class="bg-zinc-900 px-6 py-3 rounded-2xl flex items-center gap-3 border-2 border-[#22c55e]">
+          <i class="fa-solid fa-coins text-[#22c55e]"></i>
+          <span class="font-bold text-2xl" id="balance">2487.65</span>
+        </div>
+        <button onclick="fakeSteamLogin()" class="bg-[#22c55e] hover:bg-white hover:text-black text-black font-bold px-8 py-4 rounded-2xl flex items-center gap-3 transition">
+          <i class="fa-brands fa-steam text-xl"></i> CONNECT
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="relative h-screen bg-[url('https://picsum.photos/id/1015/1920/1080')] bg-cover bg-center flex items-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/80 to-black"></div>
-    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
-      <h2 class="text-7xl font-black mb-4 tracking-tighter">REAL CS2 CASE OPENING</h2>
-      <p class="text-3xl text-zinc-300 mb-10">Fast. Fair. Addictive.</p>
-      <button onclick="document.getElementById('cases-section').scrollIntoView({behavior:'smooth'})" 
-              class="bg-[#4ade80] hover:bg-[#22c55e] text-black text-3xl font-black px-16 py-6 rounded-3xl inline-flex items-center gap-4">
-        <i class="fa-solid fa-box-open"></i> OPEN CASES
+  <!-- HERO -->
+  <section class="h-screen bg-[url('https://picsum.photos/id/1015/2000/1200')] bg-cover bg-center relative flex items-center">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/90 to-black"></div>
+    <div class="max-w-5xl mx-auto px-8 relative z-10 text-center">
+      <h2 class="text-7xl font-black mb-6 tracking-[-4px] leading-none">FEEL THE RUSH</h2>
+      <p class="text-2xl text-zinc-400 mb-12">Authentic CS2 case opening experience</p>
+      <button onclick="showSection('cases')" class="bg-[#22c55e] text-black text-3xl font-black px-20 py-8 rounded-3xl hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-[#22c55e]/50">
+        OPEN CASES NOW
       </button>
     </div>
   </section>
 
-  <!-- Cases -->
-  <section id="cases-section" class="py-20 bg-zinc-900">
-    <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-5xl font-black text-center mb-16">CS2 CASES</h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="cases-grid">
-        <!-- Populated by JS -->
-      </div>
+  <!-- CASES SECTION -->
+  <section id="cases" class="py-20 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-8">
+      <h2 class="text-5xl font-black text-center mb-16">AVAILABLE CASES</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="cases-grid"></div>
     </div>
   </section>
 
-  <!-- Opening Modal -->
-  <div id="opening-modal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-[100]">
-    <div class="max-w-4xl w-full px-6">
-      <div class="text-center mb-6">
-        <h3 class="text-4xl font-black" id="case-name"></h3>
-        <p class="text-[#4ade80] text-xl" id="case-price"></p>
+  <!-- DROPS SECTION -->
+  <section id="drops" class="py-20 bg-black hidden">
+    <div class="max-w-6xl mx-auto px-8">
+      <h2 class="text-5xl font-black text-center mb-16">POSSIBLE DROPS</h2>
+      <div id="drops-content" class="space-y-16"></div>
+    </div>
+  </section>
+
+  <!-- INVENTORY SECTION -->
+  <section id="inventory" class="py-20 bg-zinc-950 hidden">
+    <div class="max-w-7xl mx-auto px-8">
+      <h2 class="text-5xl font-black mb-12">YOUR INVENTORY</h2>
+      <div id="inv-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FULL SCREEN OPENING MODAL -->
+  <div id="opening-modal" class="hidden fixed inset-0 bg-black z-[999] flex items-center justify-center">
+    <div class="full-modal w-full max-w-5xl text-center">
+      <div class="mb-8">
+        <h3 id="modal-case-name" class="text-4xl font-black"></h3>
+        <p id="modal-case-price" class="cs-green text-2xl"></p>
       </div>
 
-      <div class="reel mx-auto" id="reel">
-        <div class="reel-inner" id="reel-inner">
-          <!-- JS fills with skins -->
-        </div>
+      <div id="reel" class="reel mx-auto rounded-3xl">
+        <div id="reel-inner" class="reel-inner"></div>
       </div>
 
-      <div class="text-center mt-8">
-        <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-lg">CLOSE</button>
+      <div class="mt-10 flex justify-center gap-8">
+        <button onclick="closeOpening()" class="px-12 py-6 border-2 border-zinc-700 hover:border-white text-sm font-bold rounded-2xl">CLOSE</button>
       </div>
     </div>
   </div>
 
   <script>
-    const cases = [
-      { name: "Revolution Case", price: 2.49, emoji: "🔄", color: "from-red-500 to-orange-500" },
-      { name: "Dreams & Nightmares", price: 4.99, emoji: "🌙", color: "from-purple-600 to-pink-600" },
-      { name: "Recoil Case", price: 1.99, emoji: "🎯", color: "from-blue-500 to-cyan-500" },
-      { name: "Anubis Collection", price: 12.99, emoji: "🐺", color: "from-amber-500 to-yellow-600" },
-      { name: "Kilowatt Case", price: 8.49, emoji: "⚡", color: "from-emerald-500 to-teal-600" },
-      { name: "CS20 Case", price: 3.29, emoji: "🎮", color: "from-zinc-400 to-gray-300" }
+    // === TAILWIND CONFIG ===
+    function initTailwind() {
+      // Already using CDN
+    }
+
+    const balanceEl = document.getElementById('balance');
+    let balance = 2487.65;
+
+    const casesData = [
+      { id: 1, name: "REVOLUTION CASE", price: 2.49, emoji: "🔄", color: "from-red-600 to-orange-600" },
+      { id: 2, name: "DREAMS & NIGHTMARES", price: 4.99, emoji: "🌙", color: "from-purple-600 to-fuchsia-600" },
+      { id: 3, name: "RECOIL CASE", price: 1.99, emoji: "🎯", color: "from-cyan-500 to-blue-600" },
+      { id: 4, name: "ANUBIS COLLECTION", price: 12.99, emoji: "🐺", color: "from-amber-500 to-yellow-500" },
+      { id: 5, name: "KILOWATT CASE", price: 8.49, emoji: "⚡", color: "from-emerald-500 to-teal-500" }
     ];
 
-    const skinsPool = [
-      { name: "AK-47 | Head Shot", rarity: "Covert", price: 68.50 },
-      { name: "AWP | Chrome Cannon", rarity: "Covert", price: 145.00 },
-      { name: "M4A1-S | Emphorosaur-S", rarity: "Classified", price: 42.80 },
-      { name: "USP-S | Ticket to Hell", rarity: "Restricted", price: 12.99 },
-      { name: "Butterfly Knife | Fade", rarity: "Covert", price: 1240 },
-      { name: "Glock-18 | Fade", rarity: "Classified", price: 89.99 }
-    ];
+    const possibleDrops = {
+      1: [{name:"AK-47 | Head Shot", rarity:"Covert", price:72}, {name:"M4A1-S | Emphorosaur", rarity:"Classified", price:38}],
+      2: [{name:"Butterfly Knife | Fade", rarity:"Covert", price:1320}, {name:"AWP | Chrome Cannon", rarity:"Covert", price:158}],
+      3: [{name:"Glock-18 | Vogue", rarity:"Restricted", price:14}, {name:"USP-S | Ticket to Hell", rarity:"Restricted", price:11}],
+      4: [{name:"Desert Eagle | Ocean Drive", rarity:"Classified", price:45}],
+      5: [{name:"AK-47 | Neon Rider", rarity:"Classified", price:95}]
+    };
+
+    let inventory = [];
+
+    // Sound System
+    let audioCtx;
+    function playTick() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      oscillator.connect(gain);
+      gain.connect(audioCtx.destination);
+      oscillator.frequency.value = 1200;
+      gain.gain.value = 0.15;
+      oscillator.start();
+      setTimeout(() => oscillator.stop(), 40);
+    }
+
+    function playWinSound() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [800, 1100, 1400];
+      let delay = 0;
+      notes.forEach(freq => {
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.3;
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          setTimeout(() => osc.stop(), 220);
+        }, delay);
+        delay += 180;
+      });
+    }
 
     function createCases() {
       const grid = document.getElementById('cases-grid');
       grid.innerHTML = '';
-
-      cases.forEach(caseItem => {
-        const div = document.createElement('div');
-        div.className = `case-card bg-zinc-800 border border-zinc-700 rounded-3xl overflow-hidden cursor-pointer`;
-        div.innerHTML = `
-          <div class="h-52 bg-gradient-to-br ${caseItem.color} flex items-center justify-center text-8xl">
-            ${caseItem.emoji}
+      casesData.forEach(c => {
+        const card = document.createElement('div');
+        card.className = `case-card bg-zinc-900 border-2 border-zinc-700 rounded-3xl overflow-hidden cursor-pointer`;
+        card.innerHTML = `
+          <div class="h-64 bg-gradient-to-br ${c.color} flex items-center justify-center text-9xl transition-transform hover:scale-110">
+            ${c.emoji}
           </div>
-          <div class="p-6">
-            <h3 class="text-2xl font-bold">${caseItem.name}</h3>
-            <p class="text-[#4ade80] text-2xl font-bold mt-2">$${caseItem.price}</p>
-            <button onclick="openCase(${caseItem.price}, '${caseItem.name}')" 
-                    class="mt-6 w-full bg-[#4ade80] hover:bg-[#22c55e] text-black font-black py-5 rounded-2xl text-lg">
+          <div class="p-8">
+            <h3 class="font-black text-2xl mb-2">${c.name}</h3>
+            <p class="cs-green text-3xl font-bold">$${c.price}</p>
+            <button onclick="startCaseOpening(${c.id})" class="mt-8 w-full bg-[#22c55e] hover:bg-white hover:text-black py-6 rounded-2xl text-lg font-black transition">
               OPEN CASE
             </button>
+            <button onclick="showDropsForCase(${c.id})" class="mt-3 w-full text-xs py-3 border border-zinc-600 hover:border-[#22c55e] rounded-2xl">VIEW POSSIBLE DROPS</button>
           </div>
         `;
-        grid.appendChild(div);
+        grid.appendChild(card);
       });
     }
 
-    let balance = 1847.35;
+    function showDropsForCase(id) {
+      showSection('drops');
+      renderDrops(id);
+    }
 
-    function openCase(price, name) {
-      if (balance < price) {
+    function renderDrops(selectedId = null) {
+      const container = document.getElementById('drops-content');
+      container.innerHTML = '';
+      
+      casesData.forEach(c => {
+        if (selectedId && c.id !== selectedId) return;
+        
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <h3 class="text-2xl font-black mb-6 flex items-center gap-4"><span class="text-5xl">${c.emoji}</span> ${c.name}</h3>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            ${(possibleDrops[c.id] || []).map(drop => `
+              <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-700">
+                <div class="h-40 bg-gradient-to-br from-zinc-800 to-black rounded-xl mb-6 flex items-center justify-center text-7xl">🔫</div>
+                <p class="font-bold">${drop.name}</p>
+                <p class="cs-green text-xl">$${drop.price}</p>
+                <p class="text-xs text-zinc-400 mt-1">${drop.rarity}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function startCaseOpening(caseId) {
+      const c = casesData.find(x => x.id === caseId);
+      if (!c) return;
+      if (balance < c.price) {
         alert("Not enough balance!");
         return;
       }
 
-      balance -= price;
-      document.getElementById('balance').textContent = balance.toFixed(2);
-
-      // Setup modal
-      document.getElementById('case-name').textContent = name;
-      document.getElementById('case-price').textContent = `$${price} • Opening...`;
+      balance -= c.price;
+      balanceEl.textContent = balance.toFixed(2);
 
       const modal = document.getElementById('opening-modal');
+      document.getElementById('modal-case-name').textContent = c.name;
+      document.getElementById('modal-case-price').textContent = `$${c.price} • OPENING...`;
+
       modal.classList.remove('hidden');
 
-      // Create spinning reel
       const reelInner = document.getElementById('reel-inner');
       reelInner.innerHTML = '';
       reelInner.style.animation = 'none';
 
-      // Add many items for spinning effect
-      for (let i = 0; i < 20; i++) {
-        const skin = skinsPool[Math.floor(Math.random() * skinsPool.length)];
+      // Fill reel with many items + tick sounds
+      const drops = possibleDrops[caseId] || [];
+      for (let i = 0; i < 25; i++) {
+        const drop = drops[Math.floor(Math.random() * drops.length)] || {name: "Random Skin", price: 25};
         const item = document.createElement('div');
-        item.className = 'skin-item';
+        item.className = `skin-item ${drop.rarity === 'Covert' ? 'covert' : 'rare'}`;
         item.innerHTML = `
-          <div class="text-6xl mb-4">${skin.name.includes('Knife') ? '🔪' : '🔫'}</div>
-          <p class="font-bold text-center">${skin.name}</p>
-          <p class="text-[#4ade80] text-sm">$${skin.price}</p>
+          <div class="text-7xl mb-6">🔪</div>
+          <p class="font-bold text-center text-lg leading-tight">${drop.name}</p>
+          <p class="cs-green text-xl font-bold">$${drop.price}</p>
         `;
         reelInner.appendChild(item);
       }
 
-      // Restart animation
+      // Start animation + ticking
       setTimeout(() => {
-        reelInner.style.animation = 'spin 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards';
-      }, 10);
+        reelInner.style.animation = 'spin 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards';
+        
+        let tickCount = 0;
+        const tickInterval = setInterval(() => {
+          playTick();
+          tickCount++;
+          if (tickCount > 35) clearInterval(tickInterval);
+        }, 140);
+      }, 100);
 
-      // Show final skin after animation
+      // Reveal result
       setTimeout(() => {
-        const finalSkin = skinsPool[Math.floor(Math.random() * skinsPool.length)];
-        alert(`🎉 Congratulations!\n\nYou unboxed:\n${finalSkin.name}\n$${finalSkin.price}`);
-      }, 4300);
+        const finalDrop = drops[Math.floor(Math.random() * drops.length)] || {name: "AK-47 | Redline", price: 68};
+        playWinSound();
+        alert(`🎉 INCREDIBLE PULL!\n\n${finalDrop.name}\n$${finalDrop.price}\n\nAdded to inventory!`);
+        
+        inventory.unshift(finalDrop);
+        renderInventory();
+      }, 5700);
     }
 
-    function closeModal() {
+    function closeOpening() {
       document.getElementById('opening-modal').classList.add('hidden');
     }
 
-    function fakeSteamLogin() {
-      alert("✅ Connected to Steam (Demo Mode)");
+    function renderInventory() {
+      const grid = document.getElementById('inv-grid');
+      grid.innerHTML = inventory.map(item => `
+        <div class="bg-zinc-900 rounded-3xl p-5 border border-[#22c55e]/30">
+          <div class="h-40 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl mb-4 flex items-center justify-center text-6xl">🔫</div>
+          <p class="font-bold text-sm">${item.name}</p>
+          <p class="cs-green text-xl font-black">$${item.price}</p>
+        </div>
+      `).join('');
     }
 
-    // Initialize
-    window.onload = createCases;
+    function showSection(section) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(section).classList.remove('hidden');
+    }
+
+    function fakeSteamLogin() {
+      alert("✅ Steam account connected (DEMO)");
+    }
+
+    // Init
+    window.onload = () => {
+      createCases();
+      renderInventory();
+      showSection('cases');
+    };
   </script>
 </body>
 </html>
