@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkinVault • CS2 Case Opening</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://picsum.photos/id/1015/1920/1080');
+      background-size: cover;
+    }
+    .skin-card {
+      transition: all 0.3s;
+    }
+    .skin-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 20px 25px -5px rgb(234 179 8 / 0.3);
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: #eab308;
+      transition: width 0.3s;
+    }
+    .nav-link:hover:after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white font-sans">
 
+  <!-- Navbar -->
+  <nav class="bg-black border-b border-yellow-500/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-yellow-500 rounded-xl flex items-center justify-center text-black font-bold text-2xl">SV</div>
+        <h1 class="text-3xl font-bold tracking-tight">Skin<span class="text-yellow-400">Vault</span></h1>
+      </div>
+
+      <div class="flex items-center gap-8 text-lg">
+        <a href="#" class="nav-link hover:text-yellow-400">Cases</a>
+        <a href="#" class="nav-link hover:text-yellow-400">Upgrade</a>
+        <a href="#" class="nav-link hover:text-yellow-400">Battle</a>
+        <a href="#" class="nav-link hover:text-yellow-400">Exchange</a>
+        <a href="#" class="nav-link hover:text-yellow-400">Market</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="bg-zinc-900 px-5 py-2 rounded-2xl flex items-center gap-3 border border-yellow-500/30">
+          <i class="fa-solid fa-coins text-yellow-400"></i>
+          <span class="font-bold text-xl" id="balance">1248.50</span>
+          <span class="text-sm text-zinc-400">$</span>
+        </div>
+        <button onclick="fakeLogin()" class="bg-white text-black px-6 py-3 rounded-2xl font-bold hover:bg-yellow-400 transition">
+          <i class="fa-solid fa-steam-symbol mr-2"></i> Steam Login
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg h-screen flex items-center">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h2 class="text-7xl font-black mb-6 tracking-tighter">OPEN CASES.<br>GET EPIC SKINS.</h2>
+      <p class="text-2xl mb-10 text-zinc-300">The most exciting CS2 skin experience on the web</p>
+      <div class="flex gap-6 justify-center">
+        <button onclick="openRandomCase()" class="bg-yellow-400 hover:bg-yellow-300 text-black text-2xl font-bold px-12 py-6 rounded-3xl flex items-center gap-4">
+          <i class="fa-solid fa-box-open"></i> OPEN A CASE NOW
+        </button>
+        <button onclick="document.getElementById('cases').scrollIntoView({behavior:'smooth'})" class="border border-white/60 hover:bg-white/10 text-2xl font-bold px-12 py-6 rounded-3xl">
+          Browse Cases
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases Section -->
+  <section id="cases" class="py-20 bg-zinc-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-12">Popular Cases</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Case 1 -->
+        <div class="skin-card bg-zinc-800 rounded-3xl overflow-hidden border border-yellow-400/20">
+          <div class="h-48 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-6xl">🔥</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Prisma 2 Case</h3>
+            <p class="text-yellow-400 font-bold text-xl mt-2">$4.99</p>
+            <button onclick="buyCase(4.99)" class="mt-6 w-full bg-yellow-400 text-black py-4 rounded-2xl font-bold hover:bg-yellow-300">OPEN CASE</button>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="skin-card bg-zinc-800 rounded-3xl overflow-hidden border border-yellow-400/20">
+          <div class="h-48 bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-6xl">🗡️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Butterfly Case</h3>
+            <p class="text-yellow-400 font-bold text-xl mt-2">$12.99</p>
+            <button onclick="buyCase(12.99)" class="mt-6 w-full bg-yellow-400 text-black py-4 rounded-2xl font-bold hover:bg-yellow-300">OPEN CASE</button>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="skin-card bg-zinc-800 rounded-3xl overflow-hidden border border-yellow-400/20">
+          <div class="h-48 bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-6xl">⚔️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Dragon Lore Case</h3>
+            <p class="text-yellow-400 font-bold text-xl mt-2">$89.99</p>
+            <button onclick="buyCase(89.99)" class="mt-6 w-full bg-yellow-400 text-black py-4 rounded-2xl font-bold hover:bg-yellow-300">OPEN CASE</button>
+          </div>
+        </div>
+
+        <!-- Case 4 -->
+        <div class="skin-card bg-zinc-800 rounded-3xl overflow-hidden border border-yellow-400/20">
+          <div class="h-48 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-6xl">🌟</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Daily Free Case</h3>
+            <p class="text-emerald-400 font-bold text-xl mt-2">FREE</p>
+            <button onclick="claimFreeCase()" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-400 py-4 rounded-2xl font-bold">CLAIM NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fake Inventory -->
+  <section class="py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold mb-8">Your Inventory</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6" id="inventory">
+        <!-- JS will fill this -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-12 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+      <p>This is a <strong>fun fan-made replica</strong> for entertainment only. Not affiliated with skin.club.</p>
+      <p class="mt-2">Made with ❤️ for GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    // Fake balance
+    let balance = 1248.50;
+
+    function buyCase(price) {
+      if (balance >= price) {
+        balance -= price;
+        document.getElementById('balance').textContent = balance.toFixed(2);
+        alert(`🎉 Case opened! You got a rare skin! (This is just for fun)`);
+        addFakeSkin();
+      } else {
+        alert("Not enough balance! (Demo)");
+      }
+    }
+
+    function claimFreeCase() {
+      alert("🎁 You received a FREE skin: AWP | Redline (Field-Tested)!");
+      addFakeSkin();
+    }
+
+    function addFakeSkin() {
+      const inv = document.getElementById('inventory');
+      const names = ["AK-47 | Red Laminate", "M4A1-S | Hyper Beast", "AWP | Asiimov", "Butterfly Knife | Fade"];
+      const newSkin = document.createElement('div');
+      newSkin.className = "bg-zinc-800 rounded-2xl p-4 text-center skin-card";
+      newSkin.innerHTML = `
+        <div class="h-32 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl mb-3 flex items-center justify-center text-5xl">🔪</div>
+        <p class="font-bold">${names[Math.floor(Math.random()*names.length)]}</p>
+        <p class="text-yellow-400">$45.20</p>
+      `;
+      inv.prepend(newSkin);
+    }
+
+    // Initial fake inventory
+    function initInventory() {
+      const inv = document.getElementById('inventory');
+      inv.innerHTML = `
+        <div class="bg-zinc-800 rounded-2xl p-4 text-center"><div class="h-32 bg-blue-500 rounded-xl mb-3"></div><p class="font-bold">AK-47 | Vulcan</p><p class="text-yellow-400">$120</p></div>
+        <div class="bg-zinc-800 rounded-2xl p-4 text-center"><div class="h-32 bg-purple-500 rounded-xl mb-3"></div><p class="font-bold">Gloves | Sporty</p><p class="text-yellow-400">$89</p></div>
+      `;
+    }
+
+    function fakeLogin() {
+      alert("✅ Steam connected! (This is a demo replica)");
+    }
+
+    window.onload = initInventory;
+  </script>
+</body>
+</html>
